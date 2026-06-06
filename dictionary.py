@@ -1,20 +1,52 @@
-dictionary={}
-while True:
-    print("---Dictionary choices---\n1. edit or add new words\n2. view the definitions of words\n3. remove words\n4. view all words\n5.see if a word exist\n6. exit\n7.clear dictionary")
-    choice=int(input("choose a number from 1-6"))
-    if choice==1:
-       key=input("enter the word: ")
-       value=input("enter the meaning: ")
-       dictionary[key]=value
-       print("word added succesfully")
-    elif choice==2:
-        word=input("enter the word to know its meaning: ")
-        print(dictionary[word])
-    elif choice==3:
-        delete=input("which word do you want to delete: ")
-        del(dictionary[delete])
-    elif choice==4:
-        print("---Dictionary---\n",dictionary)
-    elif choice==6:
-        break
-    
+
+    #creating dictionary
+
+sample_dict={"name":"tvisha","age":11,"country":"belgium"}
+print(sample_dict,"\n")
+
+#number of items
+print(f"total number of items = {len(sample_dict)}")
+
+#accesing values in a dictionary
+print(f"\n accesing name: {sample_dict['name']}")
+print(f"\n accesing country: {sample_dict['country']}")
+
+#accesing the list of keys only
+print(f"\n accesing keys: {sample_dict.keys()}")
+
+#accesing the list of values only
+print(f"\n accesing values: {sample_dict.values()}")
+
+#accesing the list of items 
+print(f"\n accesing list of key and values: {sample_dict.items()}")
+ 
+#using for loop
+
+for k in sample_dict.keys():
+    print(k)
+
+#check if a key exist in a dictionary
+item=input("\nenter key to check\n")
+if item in sample_dict:
+    print(sample_dict[item],"\n")
+else:
+    print("sorry key does not exist\n")
+
+#adding a key value pair
+sample_dict["profesion"]='doctor'
+print(sample_dict,"\n")
+
+#DELETING A ITEM FROM A DICTIONARY
+del(sample_dict["profesion"])
+print(sample_dict,"\n")
+
+#change value in a dictionary
+sample_dict["country"]="india"
+print(sample_dict,"\n")
+
+#store list as a value in a dictionary
+sample_dict["mark"]=[99,100,80,56,100]
+print(sample_dict,"\n")
+
+#retrieve an item from a list in a dictionary
+print(sample_dict["mark"][2])
